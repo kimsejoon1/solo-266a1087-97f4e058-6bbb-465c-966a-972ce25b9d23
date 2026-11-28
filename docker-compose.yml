@@ -10,5 +10,17 @@ services:
       - env-data:/data
     restart: unless-stopped
 
+  # A second process sharing the same SQLite file (and therefore the same
+  # named volume).  Per-container optimistic versioning plus WAL lets both
+  # processes commit concurrently; no port is published on the host.
+  api-replica:
+    build: .
+    image: env-ownership-api:local
+    environment:
+      DB_PATH: /data/env.db
+    volumes:
+      - env-data:/data
+    restart: unless-stopped
+
 volumes:
   env-data:
