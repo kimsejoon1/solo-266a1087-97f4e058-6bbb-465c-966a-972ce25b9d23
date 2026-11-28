@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    image: env-ownership-api:local
+    ports:
+      - "8000:8000"
+    environment:
+      DB_PATH: /data/env.db
+    volumes:
+      - env-data:/data
+    restart: unless-stopped
+
+volumes:
+  env-data:
